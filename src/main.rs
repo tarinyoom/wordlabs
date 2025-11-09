@@ -1,4 +1,4 @@
-use wordle_map::{Board, KeyColor, Tile, TileColor};
+use wordle_map::{Board, KeyHint, Tile, TileColor};
 
 fn main() {
     // Create a sample board
@@ -49,15 +49,21 @@ fn main() {
     println!("Match: {}", board.serialize() == deserialized.serialize());
     println!();
 
-    // Example of KeyColor usage
-    println!("KeyColor examples:");
-    let key_black = KeyColor::Black;
-    let key_white = KeyColor::White;
-    let key_green = KeyColor::Green('W');
-    let key_yellow = KeyColor::Yellow(vec!['R', 'I', 'T']);
+    // Example of KeyHint usage
+    println!("KeyHint examples:");
+    let key_unknown = KeyHint::Unknown;
+    let key_miss = KeyHint::Miss;
+    let key_hit_exact = KeyHint::Hit(wordle_map::Locations {
+        exact: Some(0),
+        near: vec![],
+    });
+    let key_hit_near = KeyHint::Hit(wordle_map::Locations {
+        exact: None,
+        near: vec![1, 3],
+    });
 
-    println!("Black key: {:?}", key_black);
-    println!("White key: {:?}", key_white);
-    println!("Green key with 'W': {:?}", key_green);
-    println!("Yellow key with ['R', 'I', 'T']: {:?}", key_yellow);
+    println!("Unknown key: {:?}", key_unknown);
+    println!("Miss key: {:?}", key_miss);
+    println!("Hit key (exact position 0): {:?}", key_hit_exact);
+    println!("Hit key (near positions 1,3): {:?}", key_hit_near);
 }

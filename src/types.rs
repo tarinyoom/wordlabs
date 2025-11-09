@@ -44,13 +44,18 @@ impl TileColor {
     }
 }
 
-/// Color states for keyboard keys with associated character data.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum KeyColor {
-    Black,
-    White,
-    Green(char),
-    Yellow(Vec<char>),
+pub struct Locations {
+    pub exact: Option<u8>,
+    pub near: Vec<u8>
+}
+
+/// Key hints, according to where the key has been seen on the board
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum KeyHint {
+    Unknown,
+    Miss,
+    Hit(Locations),
 }
 
 /// A single tile in the Wordle board.
