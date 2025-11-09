@@ -1,4 +1,4 @@
-use wordle_map::{Tile, TileColor, WordleBoard};
+use wordle_map::{Tile, TileColor, Board};
 
 fn main() {
     // Create a sample board
@@ -26,7 +26,7 @@ fn main() {
         Tile::new('E', TileColor::Green).unwrap(),
     ];
 
-    let board = WordleBoard {
+    let board = Board {
         rows: vec![row1, row2, row3],
     };
 
@@ -40,7 +40,7 @@ fn main() {
     println!();
 
     // Deserialize
-    let deserialized = WordleBoard::deserialize(&serialized).unwrap();
+    let deserialized = Board::deserialize(&serialized).unwrap();
     println!("Deserialized board:");
     print!("{}", deserialized);
     println!();

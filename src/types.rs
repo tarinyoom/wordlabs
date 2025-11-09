@@ -74,11 +74,11 @@ impl fmt::Display for Tile {
 
 /// A Wordle board with n rows and 5 columns.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct WordleBoard {
+pub struct Board {
     pub rows: Vec<Vec<Tile>>,
 }
 
-impl WordleBoard {
+impl Board {
     /// Serialize the board to a string format.
     ///
     /// Format: Each tile is encoded as letter+color_code, rows separated by '|'
@@ -128,11 +128,11 @@ impl WordleBoard {
             rows.push(tiles);
         }
 
-        Ok(WordleBoard { rows })
+        Ok(Board { rows })
     }
 }
 
-impl fmt::Display for WordleBoard {
+impl fmt::Display for Board {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         for row in &self.rows {
             let row_str = row

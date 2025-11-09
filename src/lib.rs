@@ -2,7 +2,7 @@
 
 mod types;
 
-pub use types::{Tile, TileColor, WordleBoard};
+pub use types::{Tile, TileColor, Board};
 
 #[cfg(test)]
 mod tests {
@@ -30,7 +30,7 @@ mod tests {
             Tile::new('D', TileColor::White).unwrap(),
             Tile::new('S', TileColor::Green).unwrap(),
         ];
-        let board = WordleBoard {
+        let board = Board {
             rows: vec![row],
         };
         assert_eq!(board.rows.len(), 1);
@@ -52,7 +52,7 @@ mod tests {
             Tile::new('T', TileColor::Green).unwrap(),
             Tile::new('E', TileColor::Green).unwrap(),
         ];
-        let board = WordleBoard {
+        let board = Board {
             rows: vec![row1, row2],
         };
         let serialized = board.serialize();
@@ -62,7 +62,7 @@ mod tests {
     #[test]
     fn test_deserialization() {
         let serialized = "WYOBRBDBSB|WGRGIGTGEG";
-        let board = WordleBoard::deserialize(serialized).unwrap();
+        let board = Board::deserialize(serialized).unwrap();
         assert_eq!(board.rows.len(), 2);
         assert_eq!(board.serialize(), serialized);
     }
@@ -76,9 +76,9 @@ mod tests {
             Tile::new('L', TileColor::White).unwrap(),
             Tile::new('O', TileColor::Green).unwrap(),
         ];
-        let original = WordleBoard { rows: vec![row] };
+        let original = Board { rows: vec![row] };
         let serialized = original.serialize();
-        let deserialized = WordleBoard::deserialize(&serialized).unwrap();
+        let deserialized = Board::deserialize(&serialized).unwrap();
         assert_eq!(original, deserialized);
     }
 }
