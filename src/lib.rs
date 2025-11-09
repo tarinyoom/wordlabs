@@ -2,7 +2,7 @@
 
 mod types;
 
-pub use types::{Board, Tile, TileColor};
+pub use types::{Board, KeyColor, Tile, TileColor};
 
 #[cfg(test)]
 mod tests {

@@ -1,4 +1,4 @@
-use wordle_map::{Board, Tile, TileColor};
+use wordle_map::{Board, KeyColor, Tile, TileColor};
 
 fn main() {
     // Create a sample board
@@ -47,4 +47,17 @@ fn main() {
 
     // Verify they match
     println!("Match: {}", board.serialize() == deserialized.serialize());
+    println!();
+
+    // Example of KeyColor usage
+    println!("KeyColor examples:");
+    let key_black = KeyColor::Black;
+    let key_white = KeyColor::White;
+    let key_green = KeyColor::Green('W');
+    let key_yellow = KeyColor::Yellow(vec!['R', 'I', 'T']);
+
+    println!("Black key: {:?}", key_black);
+    println!("White key: {:?}", key_white);
+    println!("Green key with 'W': {:?}", key_green);
+    println!("Yellow key with ['R', 'I', 'T']: {:?}", key_yellow);
 }
