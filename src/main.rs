@@ -1,4 +1,4 @@
-use wordle_map::{Tile, TileColor, Board};
+use wordle_map::{Board, Tile, TileColor};
 
 fn main() {
     // Create a sample board

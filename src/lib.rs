@@ -2,7 +2,7 @@
 
 mod types;
 
-pub use types::{Tile, TileColor, Board};
+pub use types::{Board, Tile, TileColor};
 
 #[cfg(test)]
 mod tests {
@@ -30,9 +30,7 @@ mod tests {
             Tile::new('D', TileColor::White).unwrap(),
             Tile::new('S', TileColor::Green).unwrap(),
         ];
-        let board = Board {
-            rows: vec![row],
-        };
+        let board = Board { rows: vec![row] };
         assert_eq!(board.rows.len(), 1);
     }
 
