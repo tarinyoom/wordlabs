@@ -26,7 +26,9 @@ fn main() {
         Tile::new('E', TileColor::Green).unwrap(),
     ];
 
-    let board = WordleBoard::new(vec![row1, row2, row3]).unwrap();
+    let board = WordleBoard {
+        rows: vec![row1, row2, row3],
+    };
 
     println!("Board:");
     print!("{}", board);
