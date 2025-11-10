@@ -4,18 +4,18 @@ fn main() {
     // Create a sample board
     let row1 = vec![
         Tile::new('W', TileColor::Yellow).unwrap(),
-        Tile::new('O', TileColor::Black).unwrap(),
-        Tile::new('R', TileColor::Black).unwrap(),
-        Tile::new('D', TileColor::Black).unwrap(),
-        Tile::new('S', TileColor::Black).unwrap(),
+        Tile::new('O', TileColor::Gray).unwrap(),
+        Tile::new('R', TileColor::Gray).unwrap(),
+        Tile::new('D', TileColor::Gray).unwrap(),
+        Tile::new('S', TileColor::Gray).unwrap(),
     ];
 
     let row2 = vec![
-        Tile::new('T', TileColor::Black).unwrap(),
+        Tile::new('T', TileColor::Gray).unwrap(),
         Tile::new('R', TileColor::Yellow).unwrap(),
-        Tile::new('A', TileColor::Black).unwrap(),
-        Tile::new('I', TileColor::Black).unwrap(),
-        Tile::new('N', TileColor::Black).unwrap(),
+        Tile::new('A', TileColor::Gray).unwrap(),
+        Tile::new('I', TileColor::Gray).unwrap(),
+        Tile::new('N', TileColor::Gray).unwrap(),
     ];
 
     let row3 = vec![

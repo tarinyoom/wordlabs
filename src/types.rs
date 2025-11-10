@@ -5,8 +5,7 @@ use std::fmt;
 /// Color states for Wordle tiles.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TileColor {
-    Black,
-    White,
+    Gray,
     Green,
     Yellow,
 }
@@ -15,8 +14,7 @@ impl TileColor {
     /// Convert color to single-character code for serialization.
     pub fn to_code(&self) -> char {
         match self {
-            TileColor::Black => 'B',
-            TileColor::White => 'W',
+            TileColor::Gray => 'X',
             TileColor::Green => 'G',
             TileColor::Yellow => 'Y',
         }
@@ -25,8 +23,7 @@ impl TileColor {
     /// Parse color from single-character code.
     pub fn from_code(code: char) -> Result<Self, String> {
         match code {
-            'B' => Ok(TileColor::Black),
-            'W' => Ok(TileColor::White),
+            'X' => Ok(TileColor::Gray),
             'G' => Ok(TileColor::Green),
             'Y' => Ok(TileColor::Yellow),
             _ => Err(format!("Invalid color code: {}", code)),
@@ -36,8 +33,7 @@ impl TileColor {
     /// Get the full name of the color.
     pub fn name(&self) -> &str {
         match self {
-            TileColor::Black => "black",
-            TileColor::White => "white",
+            TileColor::Gray => "gray",
             TileColor::Green => "green",
             TileColor::Yellow => "yellow",
         }
@@ -165,8 +161,8 @@ impl Board {
     /// Serialize the board to a string format.
     ///
     /// Format: Each tile is encoded as letter+color_code, rows separated by '|'
-    /// Color codes: B=black, W=white, G=green, Y=yellow
-    /// Example: "AG|BW|CY|DG|EB|FW|GG|HY|IB|JG"
+    /// Color codes: X=gray, G=green, Y=yellow
+    /// Example: "AXBGCYDGEX"
     pub fn serialize(&self) -> String {
         self.rows
             .iter()
@@ -236,7 +232,7 @@ impl From<Board> for Keyboard {
     /// state based on tile colors:
     /// - Green tiles: Add to exact positions (letter is at this position)
     /// - Yellow tiles: Add to near positions (letter is in word, but not here)
-    /// - Black/White tiles: Mark as Miss (unless already marked as Hit)
+    /// - Gray tiles: Mark as Miss (unless already marked as Hit)
     fn from(board: Board) -> Self {
         let mut keyboard = Keyboard::new();
 
@@ -266,7 +262,7 @@ impl From<Board> for Keyboard {
                         });
                         keyboard.merge_hint(letter, hint);
                     }
-                    TileColor::Black | TileColor::White => {
+                    TileColor::Gray => {
                         // Letter is not in word (or this occurrence is not in word)
                         keyboard.merge_hint(letter, KeyHint::Miss);
                     }

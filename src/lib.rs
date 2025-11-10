@@ -26,8 +26,8 @@ mod tests {
         let row = vec![
             Tile::new('W', TileColor::Green).unwrap(),
             Tile::new('O', TileColor::Yellow).unwrap(),
-            Tile::new('R', TileColor::Black).unwrap(),
-            Tile::new('D', TileColor::White).unwrap(),
+            Tile::new('R', TileColor::Gray).unwrap(),
+            Tile::new('D', TileColor::Gray).unwrap(),
             Tile::new('S', TileColor::Green).unwrap(),
         ];
         let board = Board { rows: vec![row] };
@@ -38,10 +38,10 @@ mod tests {
     fn test_serialization() {
         let row1 = vec![
             Tile::new('W', TileColor::Yellow).unwrap(),
-            Tile::new('O', TileColor::Black).unwrap(),
-            Tile::new('R', TileColor::Black).unwrap(),
-            Tile::new('D', TileColor::Black).unwrap(),
-            Tile::new('S', TileColor::Black).unwrap(),
+            Tile::new('O', TileColor::Gray).unwrap(),
+            Tile::new('R', TileColor::Gray).unwrap(),
+            Tile::new('D', TileColor::Gray).unwrap(),
+            Tile::new('S', TileColor::Gray).unwrap(),
         ];
         let row2 = vec![
             Tile::new('W', TileColor::Green).unwrap(),
@@ -54,12 +54,12 @@ mod tests {
             rows: vec![row1, row2],
         };
         let serialized = board.serialize();
-        assert_eq!(serialized, "WYOBRBDBSB|WGRGIGTGEG");
+        assert_eq!(serialized, "WYOXRXDXSX|WGRGIGTGEG");
     }
 
     #[test]
     fn test_deserialization() {
-        let serialized = "WYOBRBDBSB|WGRGIGTGEG";
+        let serialized = "WYOXRXDXSX|WGRGIGTGEG";
         let board = Board::deserialize(serialized).unwrap();
         assert_eq!(board.rows.len(), 2);
         assert_eq!(board.serialize(), serialized);
@@ -70,8 +70,8 @@ mod tests {
         let row = vec![
             Tile::new('H', TileColor::Green).unwrap(),
             Tile::new('E', TileColor::Yellow).unwrap(),
-            Tile::new('L', TileColor::Black).unwrap(),
-            Tile::new('L', TileColor::White).unwrap(),
+            Tile::new('L', TileColor::Gray).unwrap(),
+            Tile::new('L', TileColor::Gray).unwrap(),
             Tile::new('O', TileColor::Green).unwrap(),
         ];
         let original = Board { rows: vec![row] };
