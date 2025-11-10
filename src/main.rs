@@ -1,4 +1,4 @@
-use wordle_map::{Board, KeyHint, Tile, TileColor};
+use wordle_map::{Board, Tile, TileColor};
 
 fn main() {
     // Create a sample board
@@ -49,21 +49,15 @@ fn main() {
     println!("Match: {}", board.serialize() == deserialized.serialize());
     println!();
 
-    // Example of KeyHint usage
-    println!("KeyHint examples:");
-    let key_unknown = KeyHint::Unknown;
-    let key_miss = KeyHint::Miss;
-    let key_hit_exact = KeyHint::Hit(wordle_map::Locations {
-        exact: Some(0),
-        near: vec![],
-    });
-    let key_hit_near = KeyHint::Hit(wordle_map::Locations {
-        exact: None,
-        near: vec![1, 3],
-    });
+    // Convert board to keyboard
+    use wordle_map::Keyboard;
+    let keyboard = Keyboard::from(board.clone());
 
-    println!("Unknown key: {:?}", key_unknown);
-    println!("Miss key: {:?}", key_miss);
-    println!("Hit key (exact position 0): {:?}", key_hit_exact);
-    println!("Hit key (near positions 1,3): {:?}", key_hit_near);
+    println!("Keyboard state after analyzing board:");
+    // Show hints for letters we've used
+    for letter in ['W', 'O', 'R', 'D', 'S', 'T', 'A', 'I', 'N', 'E'] {
+        if let Some(hint) = keyboard.get(letter) {
+            println!("  {}: {:?}", letter, hint);
+        }
+    }
 }

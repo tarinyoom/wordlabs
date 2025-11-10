@@ -46,8 +46,9 @@ impl TileColor {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Locations {
-    pub exact: Option<u8>,
-    pub near: Vec<u8>
+    pub count: u8,
+    pub exact: Vec<u8>,
+    pub near: Vec<u8>,
 }
 
 /// Key hints, according to where the key has been seen on the board
@@ -56,6 +57,74 @@ pub enum KeyHint {
     Unknown,
     Miss,
     Hit(Locations),
+}
+
+/// A keyboard with hints for all 26 letters A-Z.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Keyboard {
+    /// Key hints indexed by letter (A=0, B=1, ..., Z=25)
+    pub keys: [KeyHint; 26],
+}
+
+impl Keyboard {
+    /// Create a new keyboard with all keys in Unknown state.
+    pub fn new() -> Self {
+        const INIT: KeyHint = KeyHint::Unknown;
+        Keyboard { keys: [INIT; 26] }
+    }
+
+    /// Get the hint for a specific letter (A-Z).
+    pub fn get(&self, letter: char) -> Option<&KeyHint> {
+        if !letter.is_ascii_uppercase() {
+            return None;
+        }
+        let index = (letter as u8 - b'A') as usize;
+        self.keys.get(index)
+    }
+
+    /// Merge a new hint with the existing hint for a letter.
+    fn merge_hint(&mut self, letter: char, new_hint: KeyHint) {
+        let index = (letter as u8 - b'A') as usize;
+        if index >= 26 {
+            return;
+        }
+
+        let current = &self.keys[index];
+        let merged = match (current, new_hint) {
+            // Unknown can be replaced by anything
+            (KeyHint::Unknown, hint) => hint,
+            // Miss can be upgraded to Hit
+            (KeyHint::Miss, KeyHint::Hit(loc)) => KeyHint::Hit(loc),
+            (KeyHint::Miss, _) => KeyHint::Miss,
+            // Hit merges with Hit
+            (KeyHint::Hit(old_loc), KeyHint::Hit(new_loc)) => {
+                let mut merged_loc = old_loc.clone();
+
+                // Merge exact positions
+                for &pos in &new_loc.exact {
+                    if !merged_loc.exact.contains(&pos) {
+                        merged_loc.exact.push(pos);
+                    }
+                }
+
+                // Merge near positions
+                for &pos in &new_loc.near {
+                    if !merged_loc.near.contains(&pos) {
+                        merged_loc.near.push(pos);
+                    }
+                }
+
+                // Update count to maximum seen
+                merged_loc.count = merged_loc.count.max(new_loc.count);
+
+                KeyHint::Hit(merged_loc)
+            }
+            // Hit stays Hit even if we see Miss later
+            (KeyHint::Hit(_), _) => current.clone(),
+        };
+
+        self.keys[index] = merged;
+    }
 }
 
 /// A single tile in the Wordle board.
@@ -157,5 +226,54 @@ impl fmt::Display for Board {
             writeln!(f, "{}", row_str)?;
         }
         Ok(())
+    }
+}
+
+impl From<Board> for Keyboard {
+    /// Convert a Board to a Keyboard by analyzing all tiles.
+    ///
+    /// The conversion iterates through the board row by row, updating keyboard
+    /// state based on tile colors:
+    /// - Green tiles: Add to exact positions (letter is at this position)
+    /// - Yellow tiles: Add to near positions (letter is in word, but not here)
+    /// - Black/White tiles: Mark as Miss (unless already marked as Hit)
+    fn from(board: Board) -> Self {
+        let mut keyboard = Keyboard::new();
+
+        // Iterate through each row
+        for row in &board.rows {
+            // Process each tile in the row
+            for (position, tile) in row.iter().enumerate() {
+                let letter = tile.letter;
+                let position = position as u8;
+
+                match tile.color {
+                    TileColor::Green => {
+                        // Letter is at exact position
+                        let hint = KeyHint::Hit(Locations {
+                            count: 1,
+                            exact: vec![position],
+                            near: vec![],
+                        });
+                        keyboard.merge_hint(letter, hint);
+                    }
+                    TileColor::Yellow => {
+                        // Letter is in word but not at this position
+                        let hint = KeyHint::Hit(Locations {
+                            count: 1,
+                            exact: vec![],
+                            near: vec![position],
+                        });
+                        keyboard.merge_hint(letter, hint);
+                    }
+                    TileColor::Black | TileColor::White => {
+                        // Letter is not in word (or this occurrence is not in word)
+                        keyboard.merge_hint(letter, KeyHint::Miss);
+                    }
+                }
+            }
+        }
+
+        keyboard
     }
 }
